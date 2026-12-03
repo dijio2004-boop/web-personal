@@ -183,22 +183,22 @@ try {
     <section class="card" id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Contacto</h2>
       <p>Para consultas sobre formación y colaboraciones docentes.</p>
-      <form class="contact-form" aria-describedby="contacto-estado">
+      <form class="contact-form" method="post" data-endpoint="" aria-describedby="contacto-estado">
         <label>Nombre
           <input name="nombre" autocomplete="name" maxlength="100" required>
         </label>
         <label>Correo electrónico
-          <input type="email" name="correo" autocomplete="email" maxlength="254" required>
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
         </label>
         <label>Asunto
-          <input name="asunto" maxlength="120" required>
+          <input name="subject" maxlength="120" required>
         </label>
         <label>Mensaje
-          <textarea name="mensaje" rows="5" maxlength="3000" required></textarea>
+          <textarea name="message" rows="5" maxlength="3000" required></textarea>
         </label>
         <button class="primary" type="submit" disabled>Enviar mensaje</button>
       </form>
-      <p id="contacto-estado">El envío estará disponible cuando se active el formulario.</p>
+      <p id="contacto-estado" role="status">El envío estará disponible cuando se active el formulario.</p>
     </section>
   </div>
 </main>
@@ -239,6 +239,39 @@ function updateLocation() {
 }
 window.addEventListener('hashchange', updateLocation);
 updateLocation();
+
+const contactForm = document.querySelector('.contact-form');
+const contactStatus = document.querySelector('#contacto-estado');
+const contactSubmit = contactForm.querySelector('button');
+const contactEndpoint = contactForm.dataset.endpoint;
+
+if (contactEndpoint) {
+  contactSubmit.disabled = false;
+  contactStatus.textContent = '';
+}
+
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!contactEndpoint || contactSubmit.disabled) return;
+
+  const message = new FormData(contactForm);
+  contactSubmit.disabled = true;
+  contactStatus.textContent = 'Enviando mensaje…';
+  try {
+    const response = await fetch(contactEndpoint, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: message,
+    });
+    if (!response.ok) throw new Error('Envío rechazado');
+    contactForm.reset();
+    contactStatus.textContent = 'Mensaje enviado. Gracias por contactar.';
+  } catch {
+    contactStatus.textContent = 'El envío no se ha podido confirmar. Tu mensaje sigue en el formulario.';
+  } finally {
+    contactSubmit.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
