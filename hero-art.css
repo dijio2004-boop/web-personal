@@ -70,7 +70,15 @@
   letter-spacing: -.08em;
 }
 @media (max-width: 40rem) {
-  .hero.hero-illustrated { grid-template-columns: 1fr; }
+  .hero.hero-illustrated { grid-template-columns: minmax(0, 1fr); }
+  .hero-illustrated .hero-copy { padding: clamp(1rem, 5vw, 1.5rem); }
+  .hero-illustrated h1 {
+    font-size: clamp(1.625rem, 7vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-illustrated .primary { text-align: center; }
+  .card h3 { overflow-wrap: anywhere; }
+  nav a, .hero-illustrated .button { min-height: 2.75rem; }
   .hero-art { min-height: 8.5rem; }
   .hero-art::before { width: 7.5rem; }
   .hero-art::after { width: 6rem; }

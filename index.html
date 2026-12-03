@@ -100,7 +100,7 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 }
 
 .contact-form { display: grid; gap: .85rem; }
-.contact-form label { display: grid; gap: .3rem; font-weight: 700; }
+.contact-form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; font-weight: 700; }
 .contact-form input, .contact-form textarea {
   width: 100%;
   padding: .65rem .75rem;
@@ -111,9 +111,20 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
   border: 1px solid var(--line);
   border-radius: .45rem;
 }
-.contact-form textarea { resize: vertical; }
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+.contact-form input, .contact-form button { min-height: 2.75rem; }
 .contact-form button { justify-self: start; }
 .contact-form button:disabled { cursor: default; opacity: .65; }
+@media (max-width: 40rem) {
+  .sidebar nav .nav-aula {
+    color: var(--button-text);
+    background: var(--brand);
+    font-weight: 700;
+  }
+  .contact-form { gap: 1rem; }
+  .contact-form input, .contact-form textarea { font-size: 1rem; }
+  .contact-form button { width: 100%; }
+}
 
 </style>
 <link rel="stylesheet" href="./hero-art.css">
@@ -131,9 +142,9 @@ try {
   <a class="brand" href="#portada"><span class="logo" aria-hidden="true">OD</span> Óscar Díaz Jiménez</a>
   <nav aria-label="Navegación principal">
     <a href="#portada" aria-current="location">Inicio</a>
+    <a class="nav-aula" href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Aula IFCT0609</a>
     <a href="#formacion">Formaciones</a>
     <a href="#materiales-muestra">Materiales de muestra</a>
-    <a href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Aula IFCT0609</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="./cv.html">Currículum docente</a>
     <a href="#contacto">Contacto</a>
