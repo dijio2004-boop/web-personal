@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óscar Díaz Jiménez · Formación en informática y sistemas</title>
+<meta name="description" content="Web docente de Óscar Díaz Jiménez. Certificados profesionales, cursos de informática y acceso al aula IFCT0609.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f8f6fb;
+  --panel: #fff;
+  --ink: #2d213d;
+  --muted: #574a63;
+  --brand: #603785;
+  --line: #ded4e8;
+  --soft: #efe8f6;
+  --accent: #e6d9f3;
+  --button-text: #fff;
+  font: 100%/1.6 "DM Sans", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1526;
+  --panel: #2a2037;
+  --ink: #f4ebfc;
+  --muted: #d4c4e3;
+  --brand: #ddbbfd;
+  --line: #584769;
+  --soft: #352645;
+  --accent: #49335e;
+  --button-text: #251536;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--brand); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #a66bd9; outline-offset: 3px; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 16rem; padding: 2rem 1.4rem; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .75rem; color: var(--ink); font-weight: 800; text-decoration: none; }
+.logo { background: var(--brand); color: var(--button-text); border-radius: .55rem; padding: .2rem .65rem; }
+nav { margin-top: 2rem; }
+nav a { display: block; padding: .55rem .75rem; border-radius: .45rem; color: var(--ink); text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: var(--soft); color: var(--brand); }
+.shell { margin-inline-start: 16rem; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .9rem clamp(1.1rem, 3.5vw, 2.75rem); border-bottom: 1px solid var(--line); color: var(--muted); }
+main { max-width: 80rem; margin-inline: auto; padding: clamp(1.15rem, 3.5vw, 2.75rem); }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: .75rem; }
+.hero-copy, .aula { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.aula { background: var(--accent); display: grid; align-content: center; justify-items: start; }
+h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.7rem); letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; }
+p { color: var(--muted); }
+.meta { display: block; margin-bottom: .65rem; color: var(--brand); font-size: .9rem; font-weight: 700; }
+.button, button { display: inline-block; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--line); border-radius: .45rem; padding: .55rem .8rem; background: var(--panel); color: var(--ink); }
+.button:hover, button:hover { border-color: var(--brand); }
+.primary { background: var(--brand); border-color: var(--brand); color: var(--button-text); }
+.primary:hover { text-decoration: underline; }
+.section { margin-top: 2.5rem; }
+.grid, .profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(1.1rem, 2.5vw, 1.55rem); }
+.card:target { outline: 2px solid var(--brand); }
+.card h3 a { color: var(--ink); }
+details { border-top: 1px solid var(--line); padding-block-start: .7rem; }
+summary { color: var(--brand); cursor: pointer; font-weight: 700; }
+details li + li { margin-top: .35rem; }
+footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw, 2.75rem); color: var(--muted); font-size: .9rem; }
+.skip { position: fixed; z-index: 1; top: .5rem; left: .5rem; transform: translateY(-200%); padding: .5rem; background: var(--panel); }
+.skip:focus { transform: none; }
+@media (max-width: 65rem) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 50rem) {
+  .sidebar { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem; }
+  nav { display: flex; flex-wrap: wrap; margin-top: .6rem; }
+  .shell { margin-inline-start: 0; }
+}
+@media (max-width: 36rem) {
+  .grid, .profile { grid-template-columns: 1fr; }
+}
+</style>
+<script>
+try {
+  if (localStorage.getItem('oscar-web-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<aside class="sidebar" id="inicio">
+  <a class="brand" href="#portada"><span class="logo" aria-hidden="true">OD</span> Óscar Díaz Jiménez</a>
+  <nav aria-label="Navegación principal">
+    <a href="#portada" aria-current="location">Inicio</a>
+    <a href="#formacion">Formaciones</a>
+    <a href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Aula IFCT0609</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</aside>
+<div class="shell">
+<header>
+  <span>Portal de formación · Informática y sistemas</span>
+  <button id="theme-toggle" type="button" aria-pressed="false" hidden>Modo oscuro</button>
+</header>
+<main id="contenido">
+  <section id="portada" class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo">Formación en informática y sistemas</h1>
+        <p>Soy Óscar Díaz Jiménez, docente de formación profesional para el empleo. Aquí puedes consultar las formaciones que imparto y acceder a las aulas disponibles.</p>
+      </div>
+      <div class="aula" aria-labelledby="titulo-aula">
+        <span class="meta">Curso en marcha · IFCT0609 · 590 h</span>
+        <h2 id="titulo-aula">Programación de Sistemas Informáticos</h2>
+        <p>Materiales, ejercicios y prácticas del curso.</p>
+        <a class="button primary" href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Entrar al aula IFCT0609</a>
+      </div>
+  </section>
+  <section id="formacion" class="section" aria-labelledby="titulo-formacion">
+    <h2 id="titulo-formacion">Formaciones impartidas</h2>
+    <p>Selecciona una formación para consultar sus contenidos.</p>
+    <div class="grid">
+      <article class="card" id="ifct0609">
+        <span class="meta">IFCT0609 · Certificado profesional</span>
+        <h3><a href="#ifct0609">Programación de Sistemas Informáticos</a></h3>
+        <p>Programación en C y Python aplicada a la administración de sistemas y al desarrollo de software.</p>
+        <details><summary>Ver contenidos</summary>
+          <ul><li>Gestión de servicios informáticos.</li><li>Software para tareas administrativas, dispositivos y comunicaciones.</li><li>Diseño, integración y despliegue de componentes software.</li></ul>
+        </details>
+        <p><a href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Abrir el aula del alumnado</a></p>
+      </article>
+      <article class="card" id="ifct0210">
+        <span class="meta">IFCT0210 · Certificado profesional</span>
+        <h3><a href="#ifct0210">Operación de Sistemas Informáticos</a></h3>
+        <p>Mantenimiento de equipos y servicios, gestión de incidencias y protección de la información.</p>
+        <details><summary>Ver contenidos</summary>
+          <ul><li>Inventario y mantenimiento de hardware y software.</li><li>Monitorización y gestión de incidencias.</li><li>Control de accesos, copias de seguridad y restauración.</li></ul>
+        </details>
+      </article>
+      <article class="card" id="ifct0610">
+        <span class="meta">IFCT0610 · Certificado profesional</span>
+        <h3><a href="#ifct0610">Administración y Programación en Sistemas ERP-CRM</a></h3>
+        <p>Gestión de procesos empresariales, datos e informes con Odoo y SQL.</p>
+        <details><summary>Ver contenidos</summary>
+          <ul><li>Procesos de ventas, clientes e inventario.</li><li>Consultas a bases de datos y elaboración de informes.</li><li>Automatización e integración de datos.</li></ul>
+        </details>
+      </article>
+      <article class="card" id="office-365">
+        <span class="meta">IF-CT0004-1 · Curso</span>
+        <h3><a href="#office-365">Administración de Office 365</a></h3>
+        <p>Administración de un entorno Microsoft 365, desde la colaboración hasta la protección de usuarios y dispositivos.</p>
+        <details><summary>Ver contenidos</summary>
+          <ul><li>Fundamentos de Microsoft 365 y administración de Teams.</li><li>Identidad y acceso con Microsoft Entra ID.</li><li>Gestión de dispositivos con Intune, seguridad con Defender y cumplimiento con Purview.</li></ul>
+        </details>
+      </article>
+    </div>
+  </section>
+  <div class="section profile">
+    <section class="card" id="sobre-mi" aria-labelledby="titulo-perfil">
+      <h2 id="titulo-perfil">Sobre mí</h2>
+      <p>Imparto formación en administración de sistemas, programación y herramientas de gestión. En clase combino las explicaciones con prácticas como diagnosticar incidencias, programar utilidades o configurar un entorno de Microsoft 365.</p>
+    </section>
+    <section class="card" id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <p>Para consultas sobre formación y colaboraciones docentes.</p>
+      <a href="https://www.oscardiazjimenez.es/contacto/">Abrir el formulario de contacto</a>
+    </section>
+  </div>
+</main>
+<footer>Óscar Díaz Jiménez · Formación profesional para el empleo</footer>
+</div>
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('#theme-toggle');
+
+function updateThemeButton() {
+  const dark = root.dataset.theme === 'dark';
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+}
+
+toggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem('oscar-web-theme', root.dataset.theme);
+  } catch {}
+  updateThemeButton();
+});
+updateThemeButton();
+toggle.hidden = false;
+
+const sectionLinks = document.querySelectorAll('nav a[href^="#"]');
+function updateLocation() {
+  const target = document.getElementById(location.hash.slice(1));
+  const section = target?.closest('section[id]');
+  const active = section ? '#' + section.id : '#portada';
+  for (const link of sectionLinks) {
+    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  if (target?.matches('article.card')) {
+    target.querySelector('details').open = true;
+  }
+}
+window.addEventListener('hashchange', updateLocation);
+updateLocation();
+</script>
+</body>
+</html>
