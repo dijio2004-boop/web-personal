@@ -142,7 +142,9 @@ try {
 <header><a href="./#formacion">Volver a formaciones</a></header>
 <main id="contenido">
   <section class="hero" aria-labelledby="titulo">
-    <img class="hero-image" src="./images/ifct0610.webp" width="1440" height="720" alt="" fetchpriority="high">
+    <img class="hero-image" src="./images/ifct0610.webp"
+      srcset="./images/ifct0610-480.webp 480w, ./images/ifct0610-960.webp 960w, ./images/ifct0610.webp 1440w"
+      sizes="(max-width: 50rem) calc(100vw - clamp(2.3rem, 7vw, 5.5rem)), (max-width: 96rem) calc(100vw - 16rem - clamp(2.3rem, 7vw, 5.5rem)), 74.5rem" width="1440" height="720" alt="" fetchpriority="high">
     <div class="hero-copy">
       <span class="meta">IFCT0610 · Certificado profesional</span>
       <h1 id="titulo">Administración y Programación en Sistemas ERP-CRM</h1>

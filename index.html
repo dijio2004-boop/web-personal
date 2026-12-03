@@ -154,7 +154,9 @@ try {
 </header>
 <main id="contenido">
   <section id="portada" class="hero" aria-labelledby="titulo">
-    <img class="hero-image" src="./images/inicio.webp" width="1440" height="720" alt="" fetchpriority="high">
+    <img class="hero-image" src="./images/inicio.webp"
+      srcset="./images/inicio-480.webp 480w, ./images/inicio-960.webp 960w, ./images/inicio.webp 1440w"
+      sizes="(max-width: 50rem) calc(100vw - clamp(2.3rem, 7vw, 5.5rem)), (max-width: 96rem) calc(100vw - 16rem - clamp(2.3rem, 7vw, 5.5rem)), 74.5rem" width="1440" height="720" alt="" fetchpriority="high">
       <div class="hero-copy">
         <h1 id="titulo">Formación en informática y sistemas</h1>
         <p>Soy Óscar Díaz Jiménez, docente de formación profesional para el empleo. Aquí puedes consultar las formaciones que imparto y acceder a las aulas disponibles.</p>
