@@ -81,6 +81,22 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 @media (max-width: 36rem) {
   .grid, .profile { grid-template-columns: 1fr; }
 }
+
+.contact-form { display: grid; gap: .85rem; }
+.contact-form label { display: grid; gap: .3rem; font-weight: 700; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button { justify-self: start; }
+.contact-form button:disabled { cursor: default; opacity: .65; }
 </style>
 <script>
 try {
@@ -167,7 +183,22 @@ try {
     <section class="card" id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Contacto</h2>
       <p>Para consultas sobre formación y colaboraciones docentes.</p>
-      <a href="https://www.oscardiazjimenez.es/contacto/">Abrir el formulario de contacto</a>
+      <form class="contact-form" aria-describedby="contacto-estado">
+        <label>Nombre
+          <input name="nombre" autocomplete="name" maxlength="100" required>
+        </label>
+        <label>Correo electrónico
+          <input type="email" name="correo" autocomplete="email" maxlength="254" required>
+        </label>
+        <label>Asunto
+          <input name="asunto" maxlength="120" required>
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" maxlength="3000" required></textarea>
+        </label>
+        <button class="primary" type="submit" disabled>Enviar mensaje</button>
+      </form>
+      <p id="contacto-estado">El envío estará disponible cuando se active el formulario.</p>
     </section>
   </div>
 </main>
