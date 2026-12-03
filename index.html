@@ -115,16 +115,8 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 .contact-form button { justify-self: start; }
 .contact-form button:disabled { cursor: default; opacity: .65; }
 
-.hero-image {
-  display: block;
-  grid-column: 1 / -1;
-  width: 100%;
-  height: clamp(9rem, 19vw, 18rem);
-  object-fit: cover;
-  object-position: center;
-  background: var(--accent);
-}
 </style>
+<link rel="stylesheet" href="./hero-art.css">
 <script>
 try {
   if (localStorage.getItem('oscar-web-theme') === 'dark') {
@@ -153,20 +145,20 @@ try {
   <button id="theme-toggle" type="button" aria-pressed="false" hidden>Modo oscuro</button>
 </header>
 <main id="contenido">
-  <section id="portada" class="hero" aria-labelledby="titulo">
-    <img class="hero-image" src="./images/inicio.webp"
-      srcset="./images/inicio-480.webp 480w, ./images/inicio-960.webp 960w, ./images/inicio.webp 1440w"
-      sizes="(max-width: 50rem) calc(100vw - clamp(2.3rem, 7vw, 5.5rem)), (max-width: 96rem) calc(100vw - 16rem - clamp(2.3rem, 7vw, 5.5rem)), 74.5rem" width="1440" height="720" alt="" fetchpriority="high">
+  <section id="portada" class="hero hero-illustrated" aria-labelledby="titulo">
       <div class="hero-copy">
         <h1 id="titulo">Formación en informática y sistemas</h1>
         <p>Soy Óscar Díaz Jiménez, docente de formación profesional para el empleo. Aquí puedes consultar las formaciones que imparto y acceder a las aulas disponibles.</p>
-      </div>
       <div class="aula" aria-labelledby="titulo-aula">
         <span class="meta">Curso en marcha · IFCT0609 · 590 h</span>
         <h2 id="titulo-aula">Programación de Sistemas Informáticos</h2>
         <p>Materiales, ejercicios y prácticas del curso.</p>
         <a class="button primary" href="https://aula-ifct0609-alumnado.parteddaffodil.chatgpt.site">Entrar al aula IFCT0609</a>
       </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-window"><span class="hero-symbol">›_</span></div>
+    </div>
   </section>
   <section id="formacion" class="section" aria-labelledby="titulo-formacion">
     <h2 id="titulo-formacion">Formaciones impartidas</h2>

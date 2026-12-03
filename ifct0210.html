@@ -105,16 +105,8 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 .hero-copy { min-width: 0; }
 .course-center { margin-bottom: 0; }
 
-.hero-image {
-  display: block;
-  grid-column: 1 / -1;
-  width: 100%;
-  height: clamp(9rem, 19vw, 18rem);
-  object-fit: cover;
-  object-position: center;
-  background: var(--accent);
-}
 </style>
+<link rel="stylesheet" href="./hero-art.css">
 <script>
 try {
   if (localStorage.getItem('oscar-web-theme') === 'dark') {
@@ -141,18 +133,18 @@ try {
 <div class="shell">
 <header><a href="./#formacion">Volver a formaciones</a></header>
 <main id="contenido">
-  <section class="hero" aria-labelledby="titulo">
-    <img class="hero-image" src="./images/ifct0210.webp"
-      srcset="./images/ifct0210-480.webp 480w, ./images/ifct0210-960.webp 960w, ./images/ifct0210.webp 1440w"
-      sizes="(max-width: 50rem) calc(100vw - clamp(2.3rem, 7vw, 5.5rem)), (max-width: 96rem) calc(100vw - 16rem - clamp(2.3rem, 7vw, 5.5rem)), 74.5rem" width="1440" height="737" alt="" fetchpriority="high">
+  <section class="hero hero-illustrated" aria-labelledby="titulo">
     <div class="hero-copy">
       <span class="meta">IFCT0210 · Certificado profesional</span>
       <h1 id="titulo">Operación de Sistemas Informáticos</h1>
       <p>Mantenimiento de equipos, monitorización de sistemas y gestión de incidencias en entornos Windows y Linux.</p>
-    </div>
     <div class="aula">
       <h2>Centro de formación</h2>
       <p class="course-center">Centro de Formación Euclides</p>
+    </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-window"><span class="hero-symbol">▤</span></div>
     </div>
   </section>
   <section class="section" aria-labelledby="contenidos">

@@ -1,0 +1,78 @@
+.hero.hero-illustrated {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 32%);
+  align-items: center;
+  background: linear-gradient(120deg, #f1e9fa, #e1d6f4);
+  border-color: #d7c6ea;
+}
+:root[data-theme="dark"] .hero.hero-illustrated {
+  background: linear-gradient(120deg, #272044, #3c3063);
+  border-color: #554674;
+}
+.hero-illustrated .hero-copy { min-width: 0; padding: clamp(1.35rem, 3.4vw, 2.85rem); }
+.hero-illustrated .hero-copy h1 { text-wrap: balance; }
+.hero-illustrated .aula {
+  display: block;
+  background: transparent;
+  padding: 1rem 0 0;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.hero-illustrated .aula h2 { font-size: 1.15rem; }
+.hero-illustrated .aula p { margin: .4rem 0 .75rem; }
+.hero-illustrated .aula a { margin-top: .2rem; }
+.hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  align-self: stretch;
+  min-height: 12rem;
+  color: #e8d9ff;
+  background-image: radial-gradient(circle, #7d62a040 1px, transparent 1.2px);
+  background-size: 17px 17px;
+}
+.hero-art::before, .hero-art::after {
+  content: "";
+  position: absolute;
+  width: min(81%, 13rem);
+  aspect-ratio: 1;
+  border: 1px solid #9a7abd66;
+  border-radius: 50%;
+  z-index: -1;
+}
+.hero-art::after { width: min(66%, 10rem); border-style: dashed; }
+.hero-window {
+  position: relative;
+  width: min(66%, 9.5rem);
+  aspect-ratio: 1.45;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9777c3;
+  border-radius: .85rem;
+  background: #2d214d;
+  box-shadow: .48rem .6rem #a785d865, .9rem 1rem #a785d83b;
+  transform: rotate(-8deg);
+}
+.hero-window::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.1rem;
+  border-radius: .8rem .8rem 0 0;
+  border-bottom: 1px solid #a48aca80;
+  background: radial-gradient(circle, #c8b2f3 1px, transparent 2px) .42rem center / .38rem 100% repeat-x;
+  background-size: .38rem 100%;
+  clip-path: inset(0 calc(100% - 1.65rem) 0 0);
+}
+.hero-symbol {
+  margin-top: .75rem;
+  font: 700 clamp(1.55rem, 3.5vw, 2.8rem)/1 ui-monospace, monospace;
+  letter-spacing: -.08em;
+}
+@media (max-width: 40rem) {
+  .hero.hero-illustrated { grid-template-columns: 1fr; }
+  .hero-art { min-height: 8.5rem; }
+  .hero-art::before { width: 7.5rem; }
+  .hero-art::after { width: 6rem; }
+  .hero-window { width: 5.5rem; }
+}
