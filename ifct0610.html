@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administración y Programación en Sistemas ERP-CRM · Óscar Díaz Jiménez</title>
+<meta name="description" content="Gestión de procesos empresariales con Odoo, consultas SQL e informes para analizar la actividad de una empresa.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f8f6fb;
+  --panel: #fff;
+  --ink: #2d213d;
+  --muted: #574a63;
+  --brand: #603785;
+  --line: #ded4e8;
+  --soft: #efe8f6;
+  --accent: #e6d9f3;
+  --button-text: #fff;
+  font: 100%/1.6 "DM Sans", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1c1526;
+  --panel: #2a2037;
+  --ink: #f4ebfc;
+  --muted: #d4c4e3;
+  --brand: #ddbbfd;
+  --line: #584769;
+  --soft: #352645;
+  --accent: #49335e;
+  --button-text: #251536;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--brand); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #a66bd9; outline-offset: 3px; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 16rem; padding: 2rem 1.4rem; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .75rem; color: var(--ink); font-weight: 800; text-decoration: none; }
+.logo { background: var(--brand); color: var(--button-text); border-radius: .55rem; padding: .2rem .65rem; }
+nav { margin-top: 2rem; }
+nav a { display: block; padding: .55rem .75rem; border-radius: .45rem; color: var(--ink); text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: var(--soft); color: var(--brand); }
+.shell { margin-inline-start: 16rem; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .9rem clamp(1.1rem, 3.5vw, 2.75rem); border-bottom: 1px solid var(--line); color: var(--muted); }
+main { max-width: 80rem; margin-inline: auto; padding: clamp(1.15rem, 3.5vw, 2.75rem); }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: .75rem; }
+.hero-copy, .aula { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.aula { background: var(--accent); display: grid; align-content: center; justify-items: start; }
+h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.7rem); letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; }
+p { color: var(--muted); }
+.meta { display: block; margin-bottom: .65rem; color: var(--brand); font-size: .9rem; font-weight: 700; }
+.button, button { display: inline-block; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--line); border-radius: .45rem; padding: .55rem .8rem; background: var(--panel); color: var(--ink); }
+.button:hover, button:hover { border-color: var(--brand); }
+.primary { background: var(--brand); border-color: var(--brand); color: var(--button-text); }
+.primary:hover { text-decoration: underline; }
+.section { margin-top: 2.5rem; }
+.grid, .profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.15rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(1.1rem, 2.5vw, 1.55rem); }
+.card:target { outline: 2px solid var(--brand); }
+.card h3 a { color: var(--ink); }
+details { border-top: 1px solid var(--line); padding-block-start: .7rem; }
+summary { color: var(--brand); cursor: pointer; font-weight: 700; }
+details li + li { margin-top: .35rem; }
+footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw, 2.75rem); color: var(--muted); font-size: .9rem; }
+.skip { position: fixed; z-index: 1; top: .5rem; left: .5rem; transform: translateY(-200%); padding: .5rem; background: var(--panel); }
+.skip:focus { transform: none; }
+@media (max-width: 65rem) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 50rem) {
+  .sidebar { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem; }
+  nav { display: flex; flex-wrap: wrap; margin-top: .6rem; }
+  .shell { margin-inline-start: 0; }
+}
+@media (max-width: 36rem) {
+  .grid, .profile { grid-template-columns: 1fr; }
+}
+
+
+
+.card + .card { margin-top: 0; }
+.hero-copy { min-width: 0; }
+.course-center { margin-bottom: 0; }
+</style>
+<script>
+try {
+  if (localStorage.getItem('oscar-web-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<aside class="sidebar">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true">OD</span> Óscar Díaz Jiménez</a>
+  <nav aria-label="Navegación principal">
+    <a href="./">Inicio</a>
+    <a href="./#formacion">Formaciones</a>
+    <a href="./ifct0210.html">IFCT0210</a>
+    <a href="./ifct0610.html" aria-current="page">IFCT0610</a>
+    <a href="./office-365.html">IF-CT0004-1</a>
+    <a href="./#materiales-muestra">Materiales de muestra</a>
+    <a href="./cv.html">Currículum docente</a>
+    <a href="./#contacto">Contacto</a>
+  </nav>
+</aside>
+<div class="shell">
+<header><a href="./#formacion">Volver a formaciones</a></header>
+<main id="contenido">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-copy">
+      <span class="meta">IFCT0610 · Certificado profesional</span>
+      <h1 id="titulo">Administración y Programación en Sistemas ERP-CRM</h1>
+      <p>Gestión de procesos empresariales con Odoo, consultas SQL e informes para analizar la actividad de una empresa.</p>
+    </div>
+    <div class="aula">
+      <h2>Centro de formación</h2>
+      <p class="course-center">Grupo Coremsa – CESUR Formación</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="contenidos">
+    <h2 id="contenidos">Contenidos trabajados</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Gestión de procesos en ERP y CRM</h3>
+        <p>Seguimiento de clientes, ventas, productos e inventario en Odoo.</p>
+      </article>
+      <article class="card">
+        <h3>Bases de datos y consultas SQL</h3>
+        <p>Consultas sobre ventas, clientes y existencias, con agregaciones y filtros.</p>
+      </article>
+      <article class="card">
+        <h3>Integración y análisis de datos</h3>
+        <p>Preparación de datos para informes y automatización de tareas en sistemas empresariales.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section card" aria-labelledby="practica">
+    <span class="meta">Ejemplo de práctica</span>
+    <h2 id="practica">Informe de ventas e inventario</h2>
+    <p>A partir de datos de una tienda, calcula las ventas por región y detecta productos con existencias por debajo del umbral. Documenta cómo compruebas los resultados antes de presentarlos.</p>
+    <a class="button" href="./#contacto">Consultar sobre el curso</a>
+  </section>
+</main>
+<footer>Óscar Díaz Jiménez · Formación profesional para el empleo</footer>
+</div>
+</body>
+</html>
