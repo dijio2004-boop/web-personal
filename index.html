@@ -114,6 +114,16 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; }
 .contact-form button:disabled { cursor: default; opacity: .65; }
+
+.hero-image {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: clamp(9rem, 19vw, 18rem);
+  object-fit: cover;
+  object-position: center;
+  background: var(--accent);
+}
 </style>
 <script>
 try {
@@ -144,6 +154,7 @@ try {
 </header>
 <main id="contenido">
   <section id="portada" class="hero" aria-labelledby="titulo">
+    <img class="hero-image" src="./images/inicio.webp" width="1440" height="720" alt="" fetchpriority="high">
       <div class="hero-copy">
         <h1 id="titulo">Formación en informática y sistemas</h1>
         <p>Soy Óscar Díaz Jiménez, docente de formación profesional para el empleo. Aquí puedes consultar las formaciones que imparto y acceder a las aulas disponibles.</p>
