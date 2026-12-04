@@ -108,6 +108,15 @@ footer { border-top: 1px solid var(--line); padding: 1.2rem clamp(1.1rem, 3.5vw,
 details { margin-block: .6rem; }
 summary { cursor: pointer; font-weight: 600; }
 [id] { scroll-margin-top: 1rem; }
+
+.catalog-controls, .material-types, .catalog-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .8rem; }
+.catalog-controls label { display: grid; gap: .25rem; flex: 1 1 15rem; min-width: 0; }
+.catalog-controls :is(input, select), .material-types button { min-height: 44px; padding: .5rem .85rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.catalog-controls :is(input, select) { width: 100%; box-sizing: border-box; }
+.catalog-controls select { color-scheme: light dark; }
+.material-types button { cursor: pointer; }
+.material-types button[aria-pressed="true"] { font-weight: 750; text-decoration: underline; }
+#materiales [hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="./hero-art.css">
 <script>
@@ -144,6 +153,7 @@ try {
       <span class="meta">IF-CT0004-1 · Curso · 200 h</span>
       <h1 id="titulo">Administración de Office 365</h1>
       <p>Administración de un entorno Microsoft 365 para gestionar la colaboración, las identidades, los dispositivos y la protección de la información.</p>
+      <p><a class="button" href="#materiales">Buscar materiales del curso</a></p>
     <div class="aula">
       <h2>Centro de formación</h2>
       <p class="course-center">Centro de Formación Euclides</p>
@@ -184,56 +194,94 @@ try {
   <section class="section" id="materiales" aria-labelledby="titulo-materiales">
     <h2 id="titulo-materiales">Materiales del curso</h2>
     <p>Resúmenes, enunciados e infografías del material original del curso IF-CT0004-1.</p>
+    <div class="catalog-controls">
+      <label>Módulo <select id="office-module"><option value="">Todos los módulos</option><option value="1">Fundamentos de Microsoft 365</option><option value="2">MS-700 · Administración de Microsoft Teams</option><option value="3">MS-100 · Identidad y servicios</option><option value="4">MS-101 · Seguridad y movilidad</option></select></label>
+      <label>Buscar <input id="office-search" type="search" placeholder="Título o tema" maxlength="150"></label>
+    </div>
+    <nav id="office-types" class="material-types" aria-label="Tipos de material"></nav>
+    <div class="catalog-status"><p id="office-count" role="status" aria-atomic="true"></p><button class="button" type="button" id="office-clear" hidden>Limpiar búsqueda y tipo</button></div>
     <div class="grid">
-      <article class="card" id="material-modulo-1">
+      <article class="card" id="material-modulo-1" data-module="1">
+        <h3>Fundamentos de Microsoft 365</h3>
+        <section data-type="manuales">
+          <div data-resource>
         <span class="meta">Fundamentos · Guía de estudio</span>
-        <h3>Servicios en la nube en Microsoft 365</h3>
+        <h4>Servicios en la nube en Microsoft 365</h4>
         <p>El material del módulo explica la disponibilidad bajo demanda, la escalabilidad y los modelos de servicio IaaS, PaaS y SaaS. El temario incluye Exchange Online, SharePoint, OneDrive, Teams, seguridad y licencias.</p>
+          </div>
+        </section>
+        <section data-type="infografias">
         <h4 id="infografias-modulo-1">Infografías</h4>
         <ul>
-          <li><a href="./materiales/office-365/arquitectura-microsoft-365.webp">Arquitectura por capas de Microsoft 365</a></li>
+          <li data-resource><a href="./materiales/office-365/arquitectura-microsoft-365.webp">Arquitectura por capas de Microsoft 365</a></li>
         </ul>
+              </section>
       </article>
-      <article class="card" id="material-modulo-2">
+      <article class="card" id="material-modulo-2" data-module="2">
+        <h3>MS-700 · Administración de Microsoft Teams</h3>
+        <section data-type="manuales">
+          <div data-resource>
         <span class="meta">MS-700 · Contenidos prácticos</span>
-        <h3>Organización de equipos y canales</h3>
+        <h4>Organización de equipos y canales</h4>
         <p>Los ejercicios del curso trabajan la estructura de equipos, los tipos de canales, sus propietarios y sus permisos. El módulo incluye también reuniones, dispositivos, telefonía y configuración de red.</p>
+          </div>
+        </section>
+        <section data-type="ejercicios">
         <h4 id="practicas-modulo-2">Prácticas</h4>
         <p>Extractos de «Ejercicios prácticos sobre Microsoft Teams».</p>
-        <details><summary>Configuración de una reunión segura</summary><ul><li>Quién puede entrar</li><li>Uso de sala de espera</li><li>Grabación</li><li>Compartición de pantalla</li></ul><ul><li>¿Activarías el lobby?</li><li>¿Permitirías grabación?</li><li>¿Quién debería compartir pantalla?</li></ul></details>
-        <details><summary>Equipamiento de una sala híbrida</summary><ul><li>Hardware necesario</li><li>Tipo de cámara</li><li>Audio</li><li>Pantallas</li></ul></details>
+        <details data-resource><summary>Configuración de una reunión segura</summary><ul><li>Quién puede entrar</li><li>Uso de sala de espera</li><li>Grabación</li><li>Compartición de pantalla</li></ul><ul><li>¿Activarías el lobby?</li><li>¿Permitirías grabación?</li><li>¿Quién debería compartir pantalla?</li></ul></details>
+        <details data-resource><summary>Equipamiento de una sala híbrida</summary><ul><li>Hardware necesario</li><li>Tipo de cámara</li><li>Audio</li><li>Pantallas</li></ul></details>
+              </section>
       </article>
-      <article class="card" id="material-modulo-3">
+      <article class="card" id="material-modulo-3" data-module="3">
+        <h3>MS-100 · Identidad y servicios</h3>
+        <section data-type="manuales">
+          <div data-resource>
         <span class="meta">MS-100 · Guía de estudio</span>
-        <h3>Identidad, usuarios y permisos</h3>
+        <h4>Identidad, usuarios y permisos</h4>
         <p>La guía del curso trabaja la gestión de usuarios, grupos y dominios, la asignación de roles y la comprobación de permisos en Microsoft 365. También aborda la organización del entorno y el acceso a documentos compartidos.</p>
+          </div>
+        </section>
+        <section data-type="ejercicios">
         <h4 id="practicas-modulo-3">Prácticas</h4>
         <p>Extractos de «Creación del tenant».</p>
-        <details><summary>Creación de usuarios y asignación de licencias</summary><ul><li>Usuarios → Usuarios activos → Agregar usuario</li><li>Facturación → Licencias</li><li>Usuario → Licencias y aplicaciones</li></ul></details>
+        <details data-resource><summary>Creación de usuarios y asignación de licencias</summary><ul><li>Usuarios → Usuarios activos → Agregar usuario</li><li>Facturación → Licencias</li><li>Usuario → Licencias y aplicaciones</li></ul></details>
+        </section>
+        <section data-type="infografias">
         <h4 id="infografias-modulo-3">Infografías</h4>
         <ul>
-          <li><a href="./materiales/office-365/permisos-sharepoint.webp">Permisos y grupos en SharePoint</a></li>
+          <li data-resource><a href="./materiales/office-365/permisos-sharepoint.webp">Permisos y grupos en SharePoint</a></li>
         </ul>
+              </section>
       </article>
-      <article class="card" id="material-modulo-4">
+      <article class="card" id="material-modulo-4" data-module="4">
+        <h3>MS-101 · Seguridad y movilidad</h3>
+        <section data-type="manuales">
+          <div data-resource>
         <span class="meta">MS-101 · Guía de estudio</span>
-        <h3>Prevención de pérdida de datos con Microsoft Purview</h3>
+        <h4>Prevención de pérdida de datos con Microsoft Purview</h4>
         <p>El material del módulo explica los tipos de información sensible y el alcance de las políticas de prevención de pérdida de datos (DLP) en Teams, Exchange Online, SharePoint y OneDrive. El temario incluye también Microsoft Entra ID, Intune, Defender y Zero Trust.</p>
+          </div>
+        </section>
+        <section data-type="ejercicios">
         <h4 id="practicas-modulo-4">Prácticas</h4>
         <p>Extractos de «Ejercicios prácticos MS-101 — Seguridad y movilidad (Zero Trust)».</p>
-        <details><summary>Dispositivos corporativos</summary><ul><li>BitLocker activado</li><li>Antivirus activo</li><li>Últimas actualizaciones instaladas</li><li>Contraseña compleja</li></ul><ul><li>¿Cómo detecta Intune que un equipo no cumple?</li><li>¿Qué relación existe con Entra ID?</li><li>¿Cómo bloquearías el acceso a Exchange Online?</li></ul></details>
-        <details><summary>BYOD</summary><ul><li>Bloquear copiar/pegar</li><li>Requerir PIN</li><li>Cifrado de datos</li><li>Borrado selectivo</li></ul><ul><li>Diferencia entre MDM y MAM.</li><li>¿Qué información puede ver el administrador?</li><li>¿Cómo se aplica Zero Trust?</li></ul></details>
-        <details><summary>Prevención de fuga de información (DLP)</summary><ul><li>Detectar tarjetas bancarias</li><li>Bloquear el envío</li><li>Notificar al usuario</li><li>Registrar incidente</li></ul></details>
-        <details><summary>Proyecto final MS-101</summary><ul><li>Entra ID (MFA, Acceso Condicional, PIM)</li><li>Intune (Compliance, Autopilot)</li><li>Defender (Endpoint, Office 365, XDR)</li><li>Purview (DLP, Etiquetas, eDiscovery)</li></ul></details>
+        <details data-resource><summary>Dispositivos corporativos</summary><ul><li>BitLocker activado</li><li>Antivirus activo</li><li>Últimas actualizaciones instaladas</li><li>Contraseña compleja</li></ul><ul><li>¿Cómo detecta Intune que un equipo no cumple?</li><li>¿Qué relación existe con Entra ID?</li><li>¿Cómo bloquearías el acceso a Exchange Online?</li></ul></details>
+        <details data-resource><summary>BYOD</summary><ul><li>Bloquear copiar/pegar</li><li>Requerir PIN</li><li>Cifrado de datos</li><li>Borrado selectivo</li></ul><ul><li>Diferencia entre MDM y MAM.</li><li>¿Qué información puede ver el administrador?</li><li>¿Cómo se aplica Zero Trust?</li></ul></details>
+        <details data-resource><summary>Prevención de fuga de información (DLP)</summary><ul><li>Detectar tarjetas bancarias</li><li>Bloquear el envío</li><li>Notificar al usuario</li><li>Registrar incidente</li></ul></details>
+        <details data-resource><summary>Proyecto final MS-101</summary><ul><li>Entra ID (MFA, Acceso Condicional, PIM)</li><li>Intune (Compliance, Autopilot)</li><li>Defender (Endpoint, Office 365, XDR)</li><li>Purview (DLP, Etiquetas, eDiscovery)</li></ul></details>
+        </section>
+        <section data-type="infografias">
         <h4 id="infografias-modulo-4">Infografías</h4>
         <ul>
-          <li><a href="./materiales/office-365/servicios-microsoft-365.webp">Servicios de seguridad de Microsoft 365</a></li>
-          <li><a href="./materiales/office-365/microsoft-entra-id.webp">Microsoft Entra ID</a></li>
-          <li><a href="./materiales/office-365/microsoft-intune.webp">Microsoft Intune</a></li>
-          <li><a href="./materiales/office-365/microsoft-defender.webp">Microsoft Defender</a></li>
-          <li><a href="./materiales/office-365/microsoft-purview.webp">Microsoft Purview</a></li>
-          <li><a href="./materiales/office-365/dlp-microsoft-365.webp">Prevención de pérdida de datos (DLP)</a></li>
+          <li data-resource><a href="./materiales/office-365/servicios-microsoft-365.webp">Servicios de seguridad de Microsoft 365</a></li>
+          <li data-resource><a href="./materiales/office-365/microsoft-entra-id.webp">Microsoft Entra ID</a></li>
+          <li data-resource><a href="./materiales/office-365/microsoft-intune.webp">Microsoft Intune</a></li>
+          <li data-resource><a href="./materiales/office-365/microsoft-defender.webp">Microsoft Defender</a></li>
+          <li data-resource><a href="./materiales/office-365/microsoft-purview.webp">Microsoft Purview</a></li>
+          <li data-resource><a href="./materiales/office-365/dlp-microsoft-365.webp">Prevención de pérdida de datos (DLP)</a></li>
         </ul>
+              </section>
       </article>
     </div>
   </section>
@@ -249,5 +297,6 @@ try {
   <span> · <a href="https://aula-ifct0609-privada.parteddaffodil.chatgpt.site/office-365.html#profesorado">Administración de Office 365 · Profesorado</a></span>
 </footer>
 </div>
+<script type="module" src="./office-365-materiales.mjs?v=1"></script>
 </body>
 </html>
