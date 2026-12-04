@@ -135,7 +135,7 @@ try {
 <main id="contenido">
   <section class="hero hero-illustrated" aria-labelledby="titulo">
     <div class="hero-copy">
-      <span class="meta">IF-CT0004-1 · Curso</span>
+      <span class="meta">IF-CT0004-1 · Curso · 200 h</span>
       <h1 id="titulo">Administración de Office 365</h1>
       <p>Administración de un entorno Microsoft 365 para gestionar la colaboración, las identidades, los dispositivos y la protección de la información.</p>
     <div class="aula">
@@ -153,21 +153,25 @@ try {
       <article class="card">
         <h3>Fundamentos de Microsoft 365</h3>
         <p>Servicios en la nube y uso de Exchange Online, SharePoint, OneDrive y Teams.</p>
+        <p><a class="button" href="#material-modulo-1">Ver material <span aria-label="del módulo 1">· 10 h</span></a></p>
       </article>
       <article class="card">
         <span class="meta">MS-700</span>
         <h3>Administración de Microsoft Teams</h3>
         <p>Gestión de equipos y canales, reuniones y políticas de colaboración.</p>
+        <p><a class="button" href="#material-modulo-2">Ver material <span aria-label="del módulo 2">· 50 h</span></a></p>
       </article>
       <article class="card">
         <span class="meta">MS-100</span>
         <h3>Identidad y servicios</h3>
         <p>Administración de usuarios, grupos y dominios con Microsoft Entra ID.</p>
+        <p><a class="button" href="#material-modulo-3">Ver material <span aria-label="del módulo 3">· 70 h</span></a></p>
       </article>
       <article class="card">
         <span class="meta">MS-101</span>
         <h3>Seguridad y movilidad</h3>
         <p>Gestión de dispositivos con Intune, seguridad con Defender y cumplimiento con Purview.</p>
+        <p><a class="button" href="#material-modulo-4">Ver material <span aria-label="del módulo 4">· 70 h</span></a></p>
       </article>
     </div>
   </section>
@@ -176,6 +180,56 @@ try {
     <h2 id="practica">Configuración de un entorno de prueba</h2>
     <p>En un tenant de prueba, organiza usuarios por departamentos, facilita la colaboración con Teams y SharePoint y comprueba el acceso de cada perfil.</p>
     <a class="button" href="./#contacto">Consultar sobre el curso</a>
+  </section>
+  <section class="section" id="materiales" aria-labelledby="titulo-materiales">
+    <h2 id="titulo-materiales">Materiales del curso</h2>
+    <p>Guías y prácticas adaptadas de los materiales del curso IF-CT0004-1.</p>
+    <div class="grid">
+      <article class="card" id="material-modulo-1">
+        <span class="meta">Fundamentos · Guía de estudio</span>
+        <h3>Servicios en la nube en Microsoft 365</h3>
+        <p>La computación en la nube ofrece recursos bajo demanda. En este módulo se comparan tres modelos según qué parte del servicio gestiona la organización:</p>
+        <ol>
+          <li>IaaS: el proveedor ofrece infraestructura virtual y la organización gestiona el sistema operativo y sus aplicaciones.</li>
+          <li>PaaS: el proveedor gestiona la plataforma y la organización desarrolla y despliega sus aplicaciones.</li>
+          <li>SaaS: la organización utiliza una aplicación gestionada por el proveedor. Exchange Online es un ejemplo de SaaS.</li>
+        </ol>
+        <p>Para repasar, decide qué servicio usarías para correo, documentos personales, bibliotecas de equipo y reuniones. Justifica cuándo usarías Exchange Online, OneDrive, SharePoint o Teams.</p>
+      </article>
+      <article class="card" id="material-modulo-2">
+        <span class="meta">MS-700 · Ejercicio práctico</span>
+        <h3>Diseñar la estructura de Teams de una empresa</h3>
+        <p>Una empresa ficticia tiene cinco departamentos: Dirección, Recursos Humanos, Informática, Ventas y Marketing. Diseña su estructura de colaboración en Teams.</p>
+        <ol>
+          <li>Propón qué equipos crearías y quién asumiría el rol de propietario de cada uno.</li>
+          <li>Define los canales necesarios, su finalidad y quién debe poder acceder a ellos.</li>
+          <li>Justifica qué equipos serían públicos o privados y cuándo usarías canales estándar, privados o compartidos.</li>
+        </ol>
+        <p>Entrega un esquema con equipo, canal, finalidad, visibilidad y perfil responsable.</p>
+      </article>
+      <article class="card" id="material-modulo-3">
+        <span class="meta">MS-100 · Práctica guiada</span>
+        <h3>Organizar identidades y permisos desde cero</h3>
+        <p>Diseña una organización ficticia en un tenant de prueba. En esta práctica, combina la gestión de identidades con la colaboración y la comprobación de accesos.</p>
+        <ol>
+          <li>Define perfiles ficticios de administración, Ventas y Soporte. Propón los grupos y sus miembros.</li>
+          <li>Asigna permisos de lectura o edición a una biblioteca de SharePoint y vincula los espacios de colaboración con Teams según el diseño.</li>
+          <li>Comprueba con perfiles ficticios qué puede ver y editar cada grupo. Registra el resultado esperado y el observado.</li>
+        </ol>
+        <p>Si no tienes tenant de prueba, completa el diseño en una matriz de usuarios, grupos, recursos y permisos.</p>
+      </article>
+      <article class="card" id="material-modulo-4">
+        <span class="meta">MS-101 · Práctica guiada</span>
+        <h3>Prevención de pérdida de datos con Microsoft Purview</h3>
+        <p>En un escenario ficticio, una organización quiere evitar que se comparta por error información clasificada como confidencial.</p>
+        <ol>
+          <li>Elige un ámbito de prueba, como una biblioteca de SharePoint, y define qué tipo de información debería detectar la política DLP.</li>
+          <li>Define qué debería ocurrir cuando haya coincidencia y qué aviso recibiría el usuario.</li>
+          <li>Valida el diseño en modo de simulación con documentos sintéticos. Compara un caso que debería activar la regla y otro que no.</li>
+        </ol>
+        <p>Resume qué detectó la prueba y qué revisarías antes de aplicar la política en un entorno real.</p>
+      </article>
+    </div>
   </section>
 </main>
 <footer>
