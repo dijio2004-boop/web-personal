@@ -126,6 +126,7 @@ try {
     <a href="./ifct0610.html">IFCT0610</a>
     <a href="./office-365.html">IF-CT0004-1</a>
     <a href="./#materiales-muestra">Materiales de muestra</a>
+    <a href="#materiales">Materiales IFCT0210</a>
     <a href="./cv.html">Currículum docente</a>
     <a href="./#contacto">Contacto</a>
   </nav>
@@ -150,17 +151,17 @@ try {
   <section class="section" aria-labelledby="contenidos">
     <h2 id="contenidos">Contenidos trabajados</h2>
     <div class="grid">
-      <article class="card">
+      <article class="card" id="mf0957_2">
         <span class="meta">MF0957_2</span>
         <h3>Mantenimiento del subsistema físico</h3>
         <p>Inventario de equipos, mantenimiento preventivo y diagnóstico de incidencias físicas.</p>
       </article>
-      <article class="card">
+      <article class="card" id="mf0958_2">
         <span class="meta">MF0958_2</span>
         <h3>Mantenimiento del subsistema lógico</h3>
         <p>Gestión del software, monitorización de recursos y diagnóstico de incidencias de rendimiento.</p>
       </article>
-      <article class="card">
+      <article class="card" id="mf0959_2">
         <span class="meta">MF0959_2</span>
         <h3>Mantenimiento de la seguridad</h3>
         <p>Revisión de accesos y registros, copias de seguridad y pruebas de restauración.</p>
@@ -172,6 +173,30 @@ try {
     <h2 id="practica">Diagnóstico de una incidencia de rendimiento</h2>
     <p>En un equipo Linux, compara el uso de CPU, memoria y disco con una medición de referencia. Utiliza top, vmstat o iostat para documentar qué recurso está saturado y qué evidencia respalda tu diagnóstico.</p>
     <a class="button" href="./#contacto">Consultar sobre el curso</a>
+  </section>
+  <section class="section" id="materiales" aria-labelledby="titulo-materiales">
+    <h2 id="titulo-materiales">Materiales de muestra</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="meta">UF1349 · Ficha de trabajo</span>
+        <h3>Inventario físico de un equipo</h3>
+        <p>Identifica un equipo del aula y registra sus componentes sin desmontarlo.</p>
+        <dl><dt>Identificación</dt><dd>Código de inventario, ubicación, fabricante y modelo.</dd><dt>Componentes</dt><dd>Procesador, memoria RAM, almacenamiento y periféricos.</dd><dt>Estado</dt><dd>Funcionamiento, comprobaciones realizadas y mantenimiento recomendado.</dd></dl>
+        <p>Entrega una ficha por equipo. Indica qué datos has verificado y cuáles quedan pendientes.</p>
+      </article>
+      <article class="card">
+        <span class="meta">UF1352 · Práctica</span>
+        <h3>Monitorización de recursos en Linux</h3>
+        <ol><li>Con el equipo en reposo, anota el uso de CPU y RAM con <code>top</code>.</li><li>Abre una aplicación habitual, repite la medición e identifica el proceso con mayor consumo.</li><li>Cierra la aplicación y comprueba si el equipo vuelve a los valores iniciales.</li></ol>
+        <p>Entrega una tabla con las tres mediciones y explica qué recurso cambió más y por qué.</p>
+      </article>
+      <article class="card">
+        <span class="meta">UF1354 · Ejercicio</span>
+        <h3>Copia de seguridad y restauración</h3>
+        <ol><li>Crea una carpeta con archivos de prueba y guarda una copia en otra ubicación.</li><li>Registra el tamaño y la huella SHA-256 de uno de los archivos originales.</li><li>Restaura la copia en una tercera ubicación y compara el listado de archivos y la huella.</li></ol>
+        <p>Entrega un registro con la fecha, el alcance de la copia y el resultado de la comprobación.</p>
+      </article>
+    </div>
   </section>
 </main>
 <footer>

@@ -177,23 +177,23 @@ try {
     <div class="grid">
       <article class="card" id="ifct0609">
         <span class="meta">IFCT0609 · Certificado profesional</span>
-        <h3><a href="#ifct0609">Programación de Sistemas Informáticos</a></h3>
+        <h3><a href="./ifct0609.html">Programación de Sistemas Informáticos</a></h3>
         <p>Programación en C y Python aplicada a la administración de sistemas y al desarrollo de software.</p>
-        <details><summary>Ver contenidos</summary>
+        <details><summary>Ver módulos</summary>
           <ul>
             <li><a href="https://dijio2004-boop.github.io/aula-ifct0609/web-alumnado/#alumnado?modulo=MF0490_3">MF0490_3 · Gestión de servicios en el sistema informático</a></li>
             <li><a href="https://dijio2004-boop.github.io/aula-ifct0609/web-alumnado/#alumnado?modulo=MF0964_3">MF0964_3 · Desarrollo de elementos software para gestión de sistemas</a></li>
             <li><a href="https://dijio2004-boop.github.io/aula-ifct0609/web-alumnado/#alumnado?modulo=MF0965_3">MF0965_3 · Desarrollo de software orientado a componentes</a></li>
           </ul>
         </details>
-        <p><a href="https://dijio2004-boop.github.io/aula-ifct0609/web-alumnado/">Abrir el aula del alumnado</a></p>
+        <p><a class="button" href="./ifct0609.html">Ver ficha del curso</a> <a class="button primary" href="https://dijio2004-boop.github.io/aula-ifct0609/web-alumnado/">Entrar al aula</a></p>
       </article>
       <article class="card" id="ifct0210">
         <span class="meta">IFCT0210 · Certificado profesional</span>
         <h3><a href="./ifct0210.html">Operación de Sistemas Informáticos</a></h3>
         <p>Mantenimiento de equipos y servicios, gestión de incidencias y protección de la información.</p>
-        <details><summary>Ver contenidos</summary>
-          <ul><li>Inventario y mantenimiento de hardware y software.</li><li>Monitorización y gestión de incidencias.</li><li>Control de accesos, copias de seguridad y restauración.</li></ul>
+        <details><summary>Ver módulos</summary>
+          <ul><li><a href="./ifct0210.html#mf0957_2">MF0957_2 · Mantenimiento del subsistema físico</a></li><li><a href="./ifct0210.html#mf0958_2">MF0958_2 · Mantenimiento del subsistema lógico</a></li><li><a href="./ifct0210.html#mf0959_2">MF0959_2 · Mantenimiento de la seguridad</a></li></ul>
         </details>
         <p><a class="button" href="./ifct0210.html" aria-label="Ver ficha de Operación de Sistemas Informáticos">Ver ficha del curso</a></p>
       </article>
@@ -201,7 +201,7 @@ try {
         <span class="meta">IFCT0610 · Certificado profesional</span>
         <h3><a href="./ifct0610.html">Administración y Programación en Sistemas ERP-CRM</a></h3>
         <p>Gestión de procesos empresariales, datos e informes con Odoo y SQL.</p>
-        <details><summary>Ver contenidos</summary>
+        <details><summary>Ver módulos</summary>
           <ul>
             <li><a href="./ifct0610.html#mf1213_3">MF1213_3 · Instalación y configuración</a></li>
             <li><a href="./ifct0610.html#mf1214_3">MF1214_3 · Administración</a></li>
@@ -214,7 +214,7 @@ try {
         <span class="meta">IF-CT0004-1 · Curso</span>
         <h3><a href="./office-365.html">Administración de Office 365</a></h3>
         <p>Administración de un entorno Microsoft 365, desde la colaboración hasta la protección de usuarios y dispositivos.</p>
-        <details><summary>Ver contenidos</summary>
+        <details><summary>Ver módulos</summary>
           <ul>
             <li><a href="./office-365.html#material-modulo-1">Fundamentos de Microsoft 365</a></li>
             <li><a href="./office-365.html#material-modulo-2">MS-700 · Administración de Microsoft Teams</a></li>
@@ -260,7 +260,7 @@ try {
     <section class="card" id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Contacto</h2>
       <p>Para consultas sobre formación y colaboraciones docentes.</p>
-      <form class="contact-form" method="post" data-endpoint="https://formspree.io/f/xwlbelen" aria-describedby="contacto-estado">
+      <form class="contact-form" method="post" action="https://formspree.io/f/xwlbelen" aria-describedby="contacto-estado">
         <label>Nombre
           <input name="nombre" autocomplete="name" maxlength="100" required>
         </label>
@@ -273,9 +273,9 @@ try {
         <label>Mensaje
           <textarea name="message" rows="5" maxlength="3000" required></textarea>
         </label>
-        <button class="primary" type="submit" disabled>Enviar mensaje</button>
+        <button class="primary" type="submit">Enviar mensaje</button>
       </form>
-      <p id="contacto-estado" role="status">El envío estará disponible cuando se active el formulario.</p>
+      <p id="contacto-estado" role="status"></p>
     </section>
   </div>
 </main>
@@ -323,12 +323,7 @@ updateLocation();
 const contactForm = document.querySelector('.contact-form');
 const contactStatus = document.querySelector('#contacto-estado');
 const contactSubmit = contactForm.querySelector('button');
-const contactEndpoint = contactForm.dataset.endpoint;
-
-if (contactEndpoint) {
-  contactSubmit.disabled = false;
-  contactStatus.textContent = '';
-}
+const contactEndpoint = contactForm.action;
 
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
