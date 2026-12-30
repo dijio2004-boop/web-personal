@@ -127,7 +127,10 @@ try {
   </nav>
 </aside>
 <div class="shell">
-<header>Perfil tecnológico · Currículum profesional</header>
+<header>
+  <span>Perfil tecnológico · Currículum profesional</span>
+  <button id="theme-toggle" type="button" aria-pressed="false" hidden>Modo oscuro</button>
+</header>
 <main id="contenido">
   <section class="card" aria-labelledby="perfil">
     <span class="meta">Currículum profesional</span>
@@ -231,5 +234,25 @@ try {
   <span> · <a href="https://aula-ifct0609-privada.parteddaffodil.chatgpt.site/">Acceso docente</a></span>
 </footer>
 </div>
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('#theme-toggle');
+
+function updateThemeButton() {
+  const dark = root.dataset.theme === 'dark';
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+}
+
+toggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem('oscar-web-theme', root.dataset.theme);
+  } catch {}
+  updateThemeButton();
+});
+updateThemeButton();
+toggle.hidden = false;
+</script>
 </body>
 </html>
